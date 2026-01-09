@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Price Prediction | ML Project</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        .title-container {
+            width: 100%;
+            text-align: center;
+        }
+
+        .title-container h1 {
+            white-space: nowrap;   /* FORCE single line */
+            font-size: 22px;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2b2b2b, #1f1f1f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+       
+
+        .card {
+            background: #ffffff;
+            width: 380px;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 5px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1d2671;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+
+
+        label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1d2671;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 500;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d7a2d;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 11px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="title-container">
+    <h1>🏠 HOUSE PRICE PREDICTION</h1>
+    </div>
+
+    <div class="subtitle">A Machine Learning Project | Built with Python & Flask </div>
+
+    <form action="/predict" method="post">
+        <label>Area (in sqft)</label>
+        <input type="number" name="Area" placeholder="ex: 1500" required>
+
+        <label>Bedrooms</label>
+        <input type="number" name="Bedrooms" placeholder="ex: 3" required>
+
+        <label>Bathrooms</label>
+        <input type="number" name="Bathrooms" placeholder="ex: 2" required>
+
+        <label>Floors</label>
+        <input type="number" name="Floors" placeholder="ex: 2" required>
+
+        <button type="submit">Get Price</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="result">{{ prediction_text }}</div>
+    {% endif %}
+
+    <div class="footer">
+         ML Project Done by SURYA CSE STUDENT
+    </div>
+</div>
+
+</body>
+</html>
